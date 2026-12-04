@@ -1,0 +1,76 @@
+FW1-0682 # show system global | grep hostname
+    set hostname "FW1-0682"
+
+FW1-0682 # show system interface port1
+config system interface
+    edit "port1"
+        set vdom "root"
+        set ip 10.6.82.3 255.255.255.0
+        set allowaccess ping https snmp
+        set type physical
+        set snmp-index 1
+    next
+end
+
+FW1-0682 # show system interface port2
+config system interface
+    edit "port2"
+        set vdom "root"
+        set ip 10.82.6.1 255.255.255.0
+        set allowaccess ping https ssh http
+        set type physical
+        set snmp-index 2
+    next
+end
+
+FW1-0682 # show firewall policy
+config firewall policy
+    edit 1
+        set name "ADMIN-A-MON"
+        set uuid f56fcf90-ef9d-51f1-496b-8ffcdce4846b
+        set srcintf "port2"
+        set dstintf "port1"
+        set action accept
+        set srcaddr "all"
+        set dstaddr "all"
+        set schedule "always"
+        set service "HTTP" "HTTPS" "PING" "SSH"
+        set logtraffic all
+        set nat enable
+    next
+end
+
+FW1-0682 # show system ntp
+config system ntp
+    set ntpsync enable
+    set type custom
+    set syncinterval 1
+    config ntpserver
+        edit 1
+            set server "10.6.82.1"
+        next
+    end
+end
+
+FW1-0682 # show system snmp sysinfo
+config system snmp sysinfo
+    set status enable
+    set description "FW1-0682"
+    set contact-info "Mario de Leon"
+    set location "Santo Domingo"
+end
+
+FW1-0682 # show system snmp user
+config system snmp user
+    edit "snmp0682"
+        set security-level auth-priv
+        set auth-pwd ENC MTAwNJsg8dTbi7UGnf4q0p8S7E5saufWBQZVa2x47FVGe04wnVtSYbNFRkAg9IxGPLI6HO7oqPw624Of8BXmQovaeQzM1pJkrGuDC5myayjcdU1oJiBMAxUsgBzlQQeI3zzjk93Ft+NErqN8mu24Q+6WhSxWeJAOPFF8YgJ6cpdOisQ/Tc7WEMV39lj5JFRQzxNSmA==
+        set priv-pwd ENC MTAwNJsg8dTbi7UGnf4q0p8S7E5saufWBQZVa2x47FVGe04wnVtSYbNFRkAg9IxGPLI6HO7oqPw624Of8BXmQovaeQzM1pJkrGuDC5myayjcdU1oJiBMAxUsgBzlQQeI3zzjk93Ft+NErqN8mu24Q+6WhSxWeJAOPFF8YgJ6cpdOisQ/Tc7WEMV39lj5JFRQzxNSmA==
+    next
+end
+
+FW1-0682 # show log syslogd setting
+config log syslogd setting
+    set status enable
+    set server "10.6.82.10"
+end

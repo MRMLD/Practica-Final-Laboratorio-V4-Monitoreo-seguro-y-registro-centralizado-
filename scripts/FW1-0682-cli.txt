@@ -1,0 +1,58 @@
+config system global
+    set hostname "FW1-0682"
+end
+config system interface
+    edit "port1"
+        set mode static
+        set ip 10.6.82.3 255.255.255.0
+        set allowaccess ping https snmp
+    next
+    edit "port2"
+        set mode static
+        set ip 10.82.6.1 255.255.255.0
+        set allowaccess ping https ssh http
+    next
+end
+config firewall policy
+    edit 1
+        set name "ADMIN-A-MON"
+        set srcintf "port2"
+        set dstintf "port1"
+        set action accept
+        set srcaddr "all"
+        set dstaddr "all"
+        set schedule "always"
+        set service "HTTP" "HTTPS" "PING" "SSH"
+        set logtraffic all
+        set nat enable
+    next
+end
+config system snmp sysinfo
+    set status enable
+    set description "FW1-0682"
+    set contact-info "Mario de Leon"
+    set location "Santo Domingo"
+end
+config system snmp user
+    edit "snmp0682"
+        set security-level auth-priv
+        set auth-proto sha
+        set auth-pwd admin0682
+        set priv-proto aes
+        set priv-pwd admin0682
+    next
+end
+config system ntp
+    set ntpsync enable
+    set type custom
+    set syncinterval 1
+    config ntpserver
+        edit 1
+            set server "10.6.82.1"
+        next
+    end
+end
+config log syslogd setting
+    set status enable
+    set server "10.6.82.10"
+end

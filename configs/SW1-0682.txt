@@ -1,0 +1,107 @@
+SW1-0682#show running-config
+Building configuration...
+
+Current configuration : 1783 bytes
+!
+! Last configuration change at 02:30:12 AST Fri Dec 4 2026
+! NVRAM config last updated at 02:43:55 AST Fri Dec 4 2026
+!
+version 15.2
+service timestamps debug datetime msec localtime show-timezone year
+service timestamps log datetime msec localtime show-timezone year
+no service password-encryption
+service compress-config
+service sequence-numbers
+!
+hostname SW1-0682
+!
+boot-start-marker
+boot-end-marker
+!
+!
+logging buffered 16384 informational
+!
+no aaa new-model
+clock timezone AST -4 0
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain-lookup
+ip cef
+no ipv6 cef
+!
+!
+!
+spanning-tree mode pvst
+spanning-tree extend system-id
+!
+!
+! 
+!
+!
+!
+!!
+interface Ethernet0/0
+ description A-R1-e0/1
+ switchport mode access
+ duplex full
+!
+interface Ethernet0/1
+ description ENLACE-PRUEBA-R1-e0/2
+ switchport mode access
+ no cdp enable
+!
+interface Ethernet0/2
+ description A-FW1-port1
+ switchport mode access
+!
+interface Ethernet0/3
+ description A-SRV-MON-e0
+ switchport mode access
+!
+interface Vlan1
+ ip address 10.6.82.2 255.255.255.0
+!
+ip default-gateway 10.6.82.1
+ip forward-protocol nd
+!
+ip http server
+ip http secure-server
+!
+ip ssh server algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+ip ssh client algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+!
+ip access-list standard ACL-SNMP
+ permit 10.6.82.10
+ deny   any log
+!
+!
+logging source-interface Vlan1
+logging host 10.6.82.10
+!
+!
+snmp-server group GRP0682 v3 priv read V-RO access ACL-SNMP
+snmp-server view V-RO iso included
+snmp-server location Santo-Domingo-ITLA
+snmp-server contact Mario-de-Leon-20250682
+snmp ifmib ifindex persist
+!
+control-plane
+!!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+!
+ntp authentication-key 1 md5 082F585E594F5D45 7
+ntp authenticate
+ntp trusted-key 1
+ntp server 10.6.82.1 key 1
+!
+!
+end

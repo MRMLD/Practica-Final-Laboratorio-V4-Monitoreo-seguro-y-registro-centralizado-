@@ -1,0 +1,49 @@
+enable
+configure terminal
+hostname SW1-0682
+no ip domain-lookup
+clock timezone AST -4 0
+service timestamps debug datetime msec localtime show-timezone year
+service timestamps log datetime msec localtime show-timezone year
+service sequence-numbers
+logging buffered 16384 informational
+!
+interface Ethernet0/0
+ description A-R1-e0/1
+ switchport mode access
+ duplex full
+interface Ethernet0/1
+ description ENLACE-PRUEBA-R1-e0/2
+ switchport mode access
+ no cdp enable
+interface Ethernet0/2
+ description A-FW1-port1
+ switchport mode access
+interface Ethernet0/3
+ description A-SRV-MON-e0
+ switchport mode access
+!
+interface Vlan1
+ ip address 10.6.82.2 255.255.255.0
+ no shutdown
+ip default-gateway 10.6.82.1
+!
+ip access-list standard ACL-SNMP
+ permit 10.6.82.10
+ deny any log
+snmp-server view V-RO iso included
+snmp-server group GRP0682 v3 priv read V-RO access ACL-SNMP
+snmp-server user snmp0682 GRP0682 v3 auth sha admin0682 priv aes 128 admin0682 access ACL-SNMP
+snmp-server location Santo-Domingo-ITLA
+snmp-server contact Mario-de-Leon-20250682
+snmp ifmib ifindex persist
+!
+logging source-interface Vlan1
+logging host 10.6.82.10
+!
+ntp authentication-key 1 md5 ntp0682
+ntp authenticate
+ntp trusted-key 1
+ntp server 10.6.82.1 key 1
+end
+write memory

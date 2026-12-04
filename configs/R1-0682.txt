@@ -1,0 +1,135 @@
+R1-0682#show running-config
+Building configuration...
+
+Current configuration : 1832 bytes
+!
+! Last configuration change at 02:28:24 AST Fri Dec 4 2026
+! NVRAM config last updated at 02:42:00 AST Fri Dec 4 2026
+!
+version 15.4
+service config
+service timestamps debug datetime msec localtime show-timezone year
+service timestamps log datetime msec localtime show-timezone year
+no service password-encryption
+service sequence-numbers
+!
+hostname R1-0682
+!
+boot-start-marker
+boot-end-marker
+!
+aqm-register-fnf
+!
+logging buffered 16384 informational
+!
+no aaa new-model
+clock timezone AST -4 0
+mmi polling-interval 60
+no mmi auto-configure
+no mmi pvc
+mmi snmp-timeout 180
+!
+!
+!
+!
+!
+!
+
+
+!
+!
+!
+!
+no ip domain lookup
+ip cef
+no ipv6 cef
+!
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+!
+!
+!
+!
+redundancy
+!
+!
+! 
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface Ethernet0/0
+ description WAN-NAT
+ ip address dhcp
+ ip nat outside
+ ip virtual-reassembly in
+!
+interface Ethernet0/1
+ description LAN-MON-SW1
+ ip address 10.6.82.1 255.255.255.0
+ ip nat inside
+ ip virtual-reassembly in
+!
+interface Ethernet0/2
+ description ENLACE-PRUEBA-SW1
+ no ip address
+ no cdp enable
+!
+interface Ethernet0/3
+ no ip address
+ shutdown
+!
+ip forward-protocol nd
+!
+!
+no ip http server
+no ip http secure-server
+ip nat inside source list 1 interface Ethernet0/0 overload
+!
+ip access-list standard ACL-SNMP
+ permit 10.6.82.10
+ deny   any log
+!
+logging source-interface Ethernet0/1
+logging host 10.6.82.10
+!
+snmp-server group GRP0682 v3 priv read V-RO access ACL-SNMP
+snmp-server view V-RO iso included
+snmp-server ifindex persist
+snmp-server location Santo-Domingo-ITLA
+snmp-server contact Mario-de-Leon-20250682
+access-list 1 permit 10.6.82.0 0.0.0.255
+!
+control-plane
+!
+!
+!
+!
+!
+!
+!
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ login
+ transport input none
+!
+ntp authentication-key 1 md5 0505121F711A165B 7
+ntp authenticate
+ntp trusted-key 1
+ntp master 3
+!
+end

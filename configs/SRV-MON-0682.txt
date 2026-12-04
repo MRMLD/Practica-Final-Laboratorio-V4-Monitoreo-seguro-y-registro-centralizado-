@@ -1,0 +1,36 @@
+┌──(root@Zabbix)-[~]
+└─# hostnamectl
+   Static hostname: SRV-MON-0682
+         Icon name: computer-vm
+           Chassis: vm
+        Machine ID: 96dc59c7d94b4c23aa26bdf30d5352e4
+           Boot ID: 927a0ff1346f4b5ca2e575a600d4ad33
+    Virtualization: kvm
+  Operating System: Ubuntu 20.04.4 LTS
+            Kernel: Linux 5.4.0-100-generic
+      Architecture: x86-64
+┌──(root@Zabbix)-[~]
+└─# ip -br a
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+ens3             UP             10.6.82.10/24 fe80::52c6:66ff:fe00:400/64
+ens4             UP             10.0.137.234/24 fe80::52c6:66ff:fe00:401/64
+┌──(root@Zabbix)-[~]
+└─# cat /etc/netplan/01-ens4.yaml
+network:
+  version: 2
+  ethernets:
+    ens3:
+      dhcp4: false
+      addresses: [10.6.82.10/24]
+    ens4:
+      dhcp4: true
+┌──(root@Zabbix)-[~]
+└─# cat /etc/rsyslog.d/10-remote.conf
+module(load="imudp")
+input(type="imudp" port="514")
+template(name="PorIP" type="string" string="/var/log/remote/%FROMHOST-IP%.log")
+template(name="Linea" type="string" string="%timegenerated:::date-rfc3339% %FROMHOST-IP% %rawmsg-after-pri%\n")
+if ($fromhost-ip != '127.0.0.1') then {
+    action(type="omfile" dynaFile="PorIP" template="Linea")
+    stop
+}
