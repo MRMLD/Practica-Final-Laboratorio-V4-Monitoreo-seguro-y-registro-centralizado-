@@ -1,24 +1,34 @@
 <div align="center">
 
-# Laboratorio V4: Monitoreo seguro y registro centralizado
+# 🛡️ Laboratorio V4
+### Monitoreo seguro y registro centralizado
 
-**Nombre:** Mario de Leon &nbsp;|&nbsp; **Matrícula:** 20250682 &nbsp;|&nbsp; **Materia:** Seguridad de Redes &nbsp;|&nbsp; **Maestro:** Jonathan Rondon
+**Mario de Leon** · Matrícula **20250682** · Seguridad de Redes · Prof. Jonathan Rondon
 
-[![Video](https://img.shields.io/badge/Video-1f6feb?style=for-the-badge)](#video)
-[![Propósito](https://img.shields.io/badge/Prop%C3%B3sito-1f6feb?style=for-the-badge)](#proposito)
-[![Topología](https://img.shields.io/badge/Topolog%C3%ADa-1f6feb?style=for-the-badge)](#topologia)
-[![Direccionamiento](https://img.shields.io/badge/Direccionamiento-1f6feb?style=for-the-badge)](#direccionamiento)
-[![Implementación](https://img.shields.io/badge/Implementaci%C3%B3n-1f6feb?style=for-the-badge)](#implementacion)
+<a href="https://youtu.be/c9colki-vPM"><img src="https://img.shields.io/badge/%E2%96%B6_VER_VIDEO_DE_DEMOSTRACI%C3%93N-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Ver video"></a>
 
-[![1. Base](https://img.shields.io/badge/1._Base_y_conectividad-2da44e?style=for-the-badge)](#base)
-[![2. SNMPv3](https://img.shields.io/badge/2._SNMPv3-2da44e?style=for-the-badge)](#snmpv3)
-[![3. Zabbix](https://img.shields.io/badge/3._Zabbix-2da44e?style=for-the-badge)](#zabbix)
-[![4. Syslog](https://img.shields.io/badge/4._Syslog-2da44e?style=for-the-badge)](#syslog)
-[![5. NTP](https://img.shields.io/badge/5._NTP-2da44e?style=for-the-badge)](#ntp)
+<br>
 
-[![Configuraciones](https://img.shields.io/badge/Configuraciones-8250df?style=for-the-badge)](#configuraciones)
-[![Scripts](https://img.shields.io/badge/Scripts-8250df?style=for-the-badge)](#scripts)
-[![Estructura](https://img.shields.io/badge/Estructura_del_repositorio-8250df?style=for-the-badge)](#estructura)
+**📌 General**
+
+<a href="#proposito"><img src="https://img.shields.io/badge/Prop%C3%B3sito-2563eb?style=for-the-badge&labelColor=1e293b&logoColor=white&logo=readthedocs" alt="Prop%C3%B3sito"></a>
+<a href="#topologia"><img src="https://img.shields.io/badge/Topolog%C3%ADa-2563eb?style=for-the-badge&labelColor=1e293b&logoColor=white&logo=cisco" alt="Topolog%C3%ADa"></a>
+<a href="#direccionamiento"><img src="https://img.shields.io/badge/Direccionamiento-2563eb?style=for-the-badge&labelColor=1e293b&logoColor=white" alt="Direccionamiento"></a>
+<a href="#implementacion"><img src="https://img.shields.io/badge/Implementaci%C3%B3n-2563eb?style=for-the-badge&labelColor=1e293b&logoColor=white" alt="Implementaci%C3%B3n"></a>
+
+**✅ Requisitos**
+
+<a href="#base"><img src="https://img.shields.io/badge/1_Conectividad-16a34a?style=for-the-badge&labelColor=1e293b&logoColor=white&logo=cisco" alt="1_Conectividad"></a>
+<a href="#snmpv3"><img src="https://img.shields.io/badge/2_SNMPv3-16a34a?style=for-the-badge&labelColor=1e293b&logoColor=white&logo=gnuprivacyguard" alt="2_SNMPv3"></a>
+<a href="#zabbix"><img src="https://img.shields.io/badge/3_Zabbix-16a34a?style=for-the-badge&labelColor=1e293b&logoColor=white&logo=zabbix" alt="3_Zabbix"></a>
+<a href="#syslog"><img src="https://img.shields.io/badge/4_Syslog-16a34a?style=for-the-badge&labelColor=1e293b&logoColor=white&logo=linux" alt="4_Syslog"></a>
+<a href="#ntp"><img src="https://img.shields.io/badge/5_NTP-16a34a?style=for-the-badge&labelColor=1e293b&logoColor=white&logo=clockify" alt="5_NTP"></a>
+
+**📦 Archivos**
+
+<a href="#configuraciones"><img src="https://img.shields.io/badge/Configuraciones-7c3aed?style=for-the-badge&labelColor=1e293b&logoColor=white&logo=fortinet" alt="Configuraciones"></a>
+<a href="#scripts"><img src="https://img.shields.io/badge/Scripts-7c3aed?style=for-the-badge&labelColor=1e293b&logoColor=white&logo=gnubash" alt="Scripts"></a>
+<a href="#estructura"><img src="https://img.shields.io/badge/Estructura-7c3aed?style=for-the-badge&labelColor=1e293b&logoColor=white&logo=github" alt="Estructura"></a>
 
 </div>
 
@@ -27,7 +37,13 @@
 <a id="video"></a>
 ## Video de demostración
 
-> **Pendiente de publicar.** El enlace al video se agregará aquí cuando esté disponible.
+> **Mira la demostración completa en vivo (máx. 10 min):** [https://youtu.be/c9colki-vPM](https://youtu.be/c9colki-vPM)
+
+<div align="center">
+
+<a href="https://youtu.be/c9colki-vPM"><img src="https://img.youtube.com/vi/c9colki-vPM/maxresdefault.jpg" alt="Video de demostración" width="560"></a>
+
+</div>
 
 ---
 
